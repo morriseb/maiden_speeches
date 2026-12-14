@@ -1,0 +1,41 @@
+name: Maiden speech data fetch
+run-name: ${{ github.actor }} is fetching Maiden Speech data
+
+on: 
+  schedule:
+    - cron: "30 10 * * *"
+
+
+# on: [push]
+
+jobs:
+  Fetch-Kings-Speech-data:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+
+      - name: List files in the repository
+        run: |
+          ls ${{ github.workspace }}
+
+      - name: Install R on ubuntu runner
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+
+      - name: Run maiden_speeches.R script
+        run: | 
+          Rscript maiden_speeches.R
+
+      - name: Commit and push maiden_speech_table.rds to repo
+        run: |
+          git config --global user.name "morriseb"
+          git config --global user.email "morriseb@parliament.uk"
+          git add .
+          git commit -m "Add maiden_speeches.R output rds" || echo "No changes to commit"
+          git push
