@@ -81,22 +81,19 @@ details <- map_df(members, function(member) {
   m <- member$value$latestHouseMembership
 
   tibble(
-    id           = member$value$id,
-    party        = member$value$latestParty$name,
+    id = member$value$id,
+    party = member$value$latestParty$name,
     constituency = m$membershipFrom,
-    start_date   = as.Date(substr(m$membershipStartDate, 1, 10))
+    start_date = as.Date(substr(m$membershipStartDate, 1, 10))
   )
 })
 
 
 # ---- format table ---------------------------------
-# MPs who haven't made a maiden speech, and whether they've taken the oath
+# final table
 no_maiden <- no_maiden |>
   left_join(details, by = "id") |>
   mutate(took_oath = !id %in% no_oath$id) |>
   arrange(start_date, name)
 
 no_maiden
-
-# MPs who haven't taken the oath (e.g. Sinn Féin)
-no_oath
