@@ -1,6 +1,6 @@
 library(xml2)
 library(dplyr)
-# library(stringr)
+library(stringr)
 library(purrr)
 library(httr2)
 # library(tibble)
@@ -97,3 +97,6 @@ no_maiden <- no_maiden |>
   arrange(start_date, name)
 
 no_maiden
+
+saveRDS(no_maiden, "maiden_speech_table.rds")
+write.csv(no_maiden, "maiden_speech_table.csv", row.names = FALSE)
